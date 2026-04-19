@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For You ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #fff0f5;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .screen {
+            display: none;
+            padding: 30px;
+        }
+
+        #intro {
+            display: block;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        button {
+            padding: 15px 25px;
+            font-size: 18px;
+            background: #ff66b2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        #text {
+            max-width: 600px;
+            margin: auto;
+            font-size: 1.2em;
+            min-height: 100px;
+        }
+
+        .gallery img {
+            width: 180px;
+            margin: 10px;
+            border-radius: 15px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 1s;
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        iframe {
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        /* hearts */
+        .heart {
+            position: fixed;
+            bottom: 0;
+            font-size: 18px;
+            animation: float 5s linear forwards;
+        }
+
+        @keyframes float {
+            0% {transform: translateY(0); opacity: 1;}
+            100% {transform: translateY(-800px); opacity: 0;}
+        }
+
+        #noBtn {
+            position: absolute;
+        }
+
+        #finalMsg {
+            font-size: 2em;
+            color: #ff0066;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+    <h1>Hey baby.I've made this for you because i'm so in love with you and i really want to make things right between us. I know it's not enough right now but this is just a gesture that i really want to be with you for the rest of my life.❤️</h1>
+    <button onclick="start()">Tap to begin</button>
+</div>
+
+<!-- STORY SCREEN -->
+<div id="story" class="screen">
+    <p id="text"></p>
+
+    <div class="gallery">
+        <img src="images/photo1.jpg">
+        <img src="images/photo2.jpg">
+        <img src="images/photo3.jpg">
+    </div>
+
+    <h3>Play this 🎵</h3>
+
+    <iframe width="320" height="180"
+        src="song.mp3"
+        allowfullscreen>
+    </iframe>
+
+    <br>
+    <button onclick="goFinal()">Continue ❤️</button>
+</div>
+
+<!-- FINAL SCREEN -->
+<div id="final" class="screen">
+    <h2>So… will you be mine again? ❤️</h2>
+
+    <button onclick="yes()">YES ❤️</button>
+    <button id="noBtn" onmouseover="moveNo()">NO 😏</button>
+
+    <p id="finalMsg"></p>
+</div>
+
+<script>
+const message = "I don’t even know where to start… but I just want you to know how much you mean to me. You make everything feel better, lighter, and real. I love you more than I say and I'll always love you my precious.My soul fell in love with you immediately i set my eyes on you. My heart craves the love that you give me. You're my soulmate till the end Kawe. I can't see myself living without you. I'd be a fool to let you go. ❤️";
+
+let i = 0;
+
+function start() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("story").style.display = "block";
+    type();
+    showImages();
+    hearts();
+}
+
+function type() {
+    if (i < message.length) {
+        document.getElementById("text").innerHTML += message[i];
+        i++;
+        setTimeout(type, 25);
+    }
+}
+
+function showImages() {
+    document.querySelectorAll(".gallery img").forEach((img, i) => {
+        setTimeout(() => img.classList.add("show"), i * 600);
+    });
+}
+
+function hearts() {
+    setInterval(() => {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "❤️";
+        h.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 5000);
+    }, 300);
+}
+
+function goFinal() {
+    document.getElementById("story").style.display = "none";
+    document.getElementById("final").style.display = "block";
+}
+
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    btn.style.left = Math.random() * 80 + "vw";
+    btn.style.top = Math.random() * 80 + "vh";
+}
+
+function yes() {
+    document.getElementById("finalMsg").innerText =
+    "You just made me the happiest person alive and i promise to never ever let you down again❤️";
+}
+</script>
+
+</body>
+</html>
